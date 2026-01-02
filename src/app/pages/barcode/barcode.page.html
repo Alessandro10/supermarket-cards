@@ -1,0 +1,43 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ name || 'Barcode' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-button expand="block" (click)="goBack()">Chiudi</ion-button>
+
+<ion-content class="safe-area"  class="safe-area content-padding" [style.--padding-bottom]="'calc(150px + env(safe-area-inset-bottom))'" #page>
+  <div>
+    <div [ngClass]="vertical ? 'barcode-vertical' : 'barcode-large-container'"
+    (click)="toggleBarcode()">
+      <svg #barcodeBigSvg></svg>
+    </div>
+    <div class="qrCode">
+      <svg #qrSvg></svg>
+    </div>
+    <!--<div class="image-container" (click)="toggleBarcode()">
+      <ion-img
+        *ngIf="photo"
+        [src]="photo"
+        alt="Foto tessera">
+      </ion-img>
+    </div>-->
+    <!--<div class="barcode-vertical" [hidden]="!vertical"
+    (click)="toggleBarcode()">
+      <svg #barcodeBigSvg2></svg>
+    </div>-->
+    
+  </div>
+  <div class="delete-button-container">
+  <ion-button class="col-md-3" expand="full" color="danger" fill="solid" (click)="deleteCard()">
+    <ion-icon slot="start" name="trash"></ion-icon>
+    Elimina Carta
+  </ion-button>
+</div>
+
+
+</ion-content>
+<!--<ion-button expand="block" class="deleteCard" (click)="deleteCard()">
+  Cancella
+</ion-button>-->
+

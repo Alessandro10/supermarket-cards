@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Aggiungi Carta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding safe-area scrollable" [style.--padding-bottom]="'calc(150px + env(safe-area-inset-bottom))'">
+
+  <!-- TORNA INDIETRO -->
+  <ion-button fill="clear" (click)="goToCard()">
+    ← Indietro
+  </ion-button>
+
+  <!-- NOME CARTA -->
+  <ion-item>
+    <ion-label position="floating">Nome Carta</ion-label>
+    <ion-input [(ngModel)]="card.name"></ion-input>
+  </ion-item>
+
+  <!-- TOGGLE SCANNER / MANUALE -->
+  <ion-button
+    expand="block"
+    fill="outline"
+    class="ion-margin-top"
+    (click)="toggleManualBarcode()">
+    {{ manualBarcode ? 'Usa Scanner Barcode' : 'Inserisci Barcode a Mano' }}
+  </ion-button>
+
+  <!-- SCANNER BARCODE -->
+  <div *ngIf="!manualBarcode && hasPermission" style="margin-bottom: 280px;">
+    <zxing-scanner
+      [formats]="allowedFormats"
+      [start]="scannerEnabled"
+      [device]="currentDevice"
+      (camerasFound)="onCamerasFound($event)"
+      (scanSuccess)="onCodeResult($event)"
+      style="display:block; width:100%; height:280px; margin-top:16px">
+    </zxing-scanner>
+  </div>
+
+  <!-- BARCODE MANUALE -->
+  <ion-item *ngIf="manualBarcode">
+    <ion-label position="floating">Barcode</ion-label>
+    <ion-input
+      type="text"
+      inputmode="numeric"
+      [(ngModel)]="card.barcode">
+    </ion-input>
+  </ion-item>
+
+  <!-- BARCODE LETTO -->
+  <ion-item *ngIf="card.barcode">
+    <ion-label color="success">
+      Barcode: {{ card.barcode }}
+    </ion-label>
+  </ion-item>
+    <!-- PREVIEW -->
+  <ion-item *ngIf="card.logo" class="ion-margin-top">
+    <ion-thumbnail slot="start">
+      <img [src]="'assets/loghi/' + card.logo" style="width:50px; height:50px;"/>
+    </ion-thumbnail>
+    <ion-label>Logo selezionato</ion-label>
+  </ion-item>
+
+  <!-- SELEZIONE LOGO -->
+  <ion-item lines="none" class="ion-margin-top">
+    <ion-label>
+      <strong>Scegli un logo</strong>
+    </ion-label>
+  </ion-item>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        size="4"
+        *ngFor="let logo of logos"
+        (click)="selectLogo(logo)"
+        class="logo-col"
+        [class.selected]="card.logo === logo">
+        <ion-thumbnail>
+          <img [src]="'assets/loghi/' + logo" style="width:50px; height:50px;"/>
+        </ion-thumbnail>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="full" (click)="saveCard()">Salva</ion-button>
+  </ion-toolbar>
+</ion-footer>
+

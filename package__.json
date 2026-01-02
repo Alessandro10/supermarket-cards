@@ -1,0 +1,23 @@
+{
+  "name": "supermarket-cards",
+  "version": "0.0.3",
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^19.2.15",
+    "@angular/core": "^19.2.15",
+    "@angular/forms": "^19.2.15",
+    "@angular/platform-browser": "^19.2.15",
+    "@angular/router": "^19.2.15",
+    "@capacitor/camera": "^7.0.0",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/preferences": "^7.0.0",
+    "@ionic/angular": "^8.7.10",
+    "@zxing/ngx-scanner": "^20.0.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.5",
+    "@angular/cli": "^19.2.15",
+    "@capacitor/cli": "^7.4.4",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,6 +1,26 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
+import { provideRouter } from '@angular/router';
+import { routes } from './app/app-routing.module';
+import { provideIonicAngular } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { add, arrowBack, download, trash, cloud, grid, list } from 'ionicons/icons';
+import { provideHttpClient } from '@angular/common/http';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+// registra solo ciò che ti serve:
+addIcons({
+  add,
+  arrowBack,
+  trash,
+  download,
+  cloud,
+  list,
+  grid
+});
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideIonicAngular(),
+    provideRouter(routes),
+    provideHttpClient() // 👈 QUESTO RISOLVE
+  ],
+}).catch(err => console.error(err));

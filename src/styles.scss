@@ -1,1 +1,35 @@
-/* You can add global styles to this file, and also import other style files */
+
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: rgb(6, 112, 182); }
+
+/* Lascia l'altezza al 100% solo agli elementi root */
+html,
+body,
+ion-app {
+  height: 100%;
+}
+
+/* NON forzare l'altezza di ion-content o ion-router-outlet */
+
+ion-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+ion-header ion-toolbar {
+  
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ombra leggera per separazione */
+  --background: rgb(6, 112, 182);/* sfondo bianco (opzionale, per chiarezza) */
+   padding-top: 10px;
+   color:rgb(255, 255, 255)
+}
+
+.qrCode{
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qrCode svg{
+  height: 400px;
+  
+}

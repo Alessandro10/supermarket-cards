@@ -1,59 +1,70 @@
-# SupermarketCards
+# Supermarket Cards App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.4.
+## ✅ Setup del progetto
+1. Estrarre il progetto:
+   ```bash
+   unzip supermarket_cards_project_updated.zip
+   cd supermarket-cards
+   ```
 
-## Development server
+2. Copiare il nuovo `package.json` e installare le dipendenze:
+   ```bash
+   npm install
+   ```
 
-To start a local development server, run:
+3. Aggiungere piattaforme Capacitor:
+   ```bash
+   npx cap add android
+   npx cap add ios
+   ```
 
-```bash
-ng serve
-```
+4. Build e sincronizza:
+   ```bash
+   ng build
+   npx cap sync
+   ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ✅ Configurazione Angular
+- In `app.module.ts` aggiungi:
+  - `FormsModule`
+  - `IonicModule`
+  - `ZXingScannerModule`
 
-## Code scaffolding
+- In `app-routing.module.ts` aggiungi le rotte:
+  - `/cards` → lista carte
+  - `/add-card` → aggiunta carta
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ✅ Permessi Fotocamera
+- **Android**: in `AndroidManifest.xml`:
+  ```xml
+  <uses-permission android:name="android.permission.CAMERA" />
+  ```
+- **iOS**: in `Info.plist`:
+  ```xml
+  <key>NSCameraUsageDescription</key>
+  <string>Necessario per scannerizzare il codice a barre</string>
+  ```
 
-```bash
-ng generate component component-name
-```
+## ✅ Test Barcode Scanner
+- Usa `<zxing-scanner (scanSuccess)="onCodeResult($event)"></zxing-scanner>` nella pagina `add-card`.
+- Assicurati che il dispositivo abbia la fotocamera attiva.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## ✅ Deploy su Android/iOS
+- Apri Android Studio:
+  ```bash
+  npx cap open android
+  ```
+- Apri Xcode:
+  ```bash
+  npx cap open ios
+  ```
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## ✅ Comandi utili
+- Avvio locale:
+  ```bash
+  ng serve
+  ```
+- Build produzione:
+  ```bash
+  ng build --configuration production
+  ```

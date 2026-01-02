@@ -1,0 +1,79 @@
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-title>Le tue carte</ion-title>
+
+    <div slot="end">
+      <ion-button color="primary" (click)="goToAddCard()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+      <ion-button color="primary" (click)="exportCards()">
+        <ion-icon slot="icon-only" name="download"></ion-icon>
+      </ion-button>
+      <ion-button color="primary" (click)="importCards()">
+        <ion-icon slot="icon-only" name="cloud"></ion-icon>
+      </ion-button>
+
+      <ion-button color="secondary" (click)="toggleView()">
+        <ion-icon [name]="isGridView ? 'list' : 'grid'"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchText"
+      (ionInput)="filterCards()"
+      placeholder="Cerca carta"
+      debounce="300">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="safe-area content-padding" [style.--padding-bottom]="'calc(150px + env(safe-area-inset-bottom))'" #page>
+
+  <!-- GRIGLIA -->
+  <ion-grid *ngIf="isGridView">
+    <ion-row>
+      <ion-col size="6" size-sm="6" size-md="4" size-lg="3"
+        *ngFor="let card of filteredCards; let i = index">
+        <div class="card-item" (click)="openBarcode(card)">
+          <span class="name">{{ card.name }}</span>
+          <img [src]="card.logo ? card.logo : 'assets/loghi/vuoto.png'" alt="{{ card.name }}" class="logo">
+
+          <!--<div class="qrCode">
+            <svg *ngIf="card.barcode.length < 13" #barcodeSvg class="barcode"></svg>
+            <svg *ngIf="card.barcode.length >= 13" #qrSvg class="qr"></svg>
+          </div>-->
+
+          <!--<ion-button color="danger" fill="clear" (click)="deleteCard(i)">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>-->
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- LISTA -->
+  <ion-list *ngIf="!isGridView">
+    <ion-item *ngFor="let card of filteredCards; let i = index">
+      <div class="list-card-content" (click)="openBarcode(card)">
+        <span class="name">{{ card.name }}</span>
+        <img [src]="card.logo ? card.logo : 'assets/loghi/vuoto.png'" alt="{{ card.name }}" class="logo">
+        <!--<svg #barcodeSvg class="barcode" (click)="openBarcode(card)"></svg>
+        <svg #qrSvg class="qr"></svg>-->
+      </div>
+      <ion-button slot="end" color="danger" fill="clear" (click)="deleteCard(i)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+
+
+</ion-content>
+  <!-- FAB delete all -->
+  <!--<ion-fab vertical="bottom" horizontal="end" slot="fixed" class="fab-trash">
+    <ion-fab-button color="danger" (click)="deleteAllCards()">
+      <ion-icon name="trash"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>-->

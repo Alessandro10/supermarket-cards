@@ -1,12 +1,30 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { IonicModule, Platform } from '@ionic/angular';
+import { RouterModule } from '@angular/router';
+import { StatusBar, Style } from '@capacitor/status-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrls: ['./app.component.scss'],
+  imports: [
+    IonicModule,
+    RouterModule
+  ]
 })
 export class AppComponent {
-  title = 'supermarket-cards';
+  title = 'Supermarket Cards';
+
+  constructor(private platform: Platform) {
+    this.initializeApp();
+  }
+
+  async initializeApp() {
+    await this.platform.ready();
+
+    // Sfondo bianco e testo scuro
+    await StatusBar.setBackgroundColor({ color: '#2ac71cff' });
+    await StatusBar.setStyle({ style: Style.Dark });
+  }
 }

@@ -1,0 +1,93 @@
+/* FAB delete all */
+.fab-trash {
+  bottom: 80px;
+}
+
+/* Lista / griglia */
+.card-item {
+  display: flex;
+  flex-direction: column; /* verticale: nome sopra, barcode sotto */
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px;
+  background-color: #fff;
+  border: 3px solid #141414;
+  border-radius: 8px;
+  margin: 8px 0;
+  min-height: 90px;
+  box-sizing: border-box;
+}
+
+/* Contenitore interno della card */
+.list-card-content {
+  display: flex;
+  flex-direction: column; /* verticale */
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* Nome card centrato dentro il quadrante */
+.card-item .name,
+.list-card-content .name {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 12px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SVG barcode e QR */
+.barcode {
+  width: 80%;
+  max-width: 200px;
+  height: auto;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.qr {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 8px;
+}
+
+/* Modal / layout grande */
+.barcode-modal {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+  --color: #000000;
+  --ion-text-color: #000000;
+  --ion-backdrop-opacity: 0.4;
+}
+
+.barcode-large-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.barcode-large-container svg {
+  width: 90vw;
+  max-width: 640px;
+  height: 180px;
+}
+
+.qrCode {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 60px;      // larghezza fissa
+  height: 60px;     // altezza fissa
+  object-fit: contain; // mantiene proporzioni senza tagliare
+}
